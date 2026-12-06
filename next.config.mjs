@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    formats: ['image/avif', 'image/webp'],
+    formats: ['image/webp'],
     qualities: [40, 60, 75],
     deviceSizes: [320, 420, 640, 750, 828, 1080, 1200],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
@@ -84,6 +84,18 @@ const nextConfig = {
       { source: '/live-updates/immigration-news-today-trump-announcements-uscis-updates-policy-developments', destination: '/immigration-news', permanent: true },
       // Catch-all: any remaining /live-updates/:slug → homepage
       { source: '/live-updates/:slug', destination: '/', permanent: true },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        ],
+      },
     ];
   },
 };

@@ -12,8 +12,9 @@ export function middleware(request) {
     return NextResponse.redirect(wwwUrl, { status: 301 });
   }
 
-  // Enforce HTTPS — redirect http://www to https://www
-  if (url.protocol === 'http:' && host === 'www.unitedstatesimmigrationnews.com') {
+  // Enforce HTTPS — check x-forwarded-proto behind Hostinger/Cloudflare reverse proxy
+  const proto = request.headers.get('x-forwarded-proto') || url.protocol.replace(':', '');
+  if (proto === 'http' && host === 'www.unitedstatesimmigrationnews.com') {
     const httpsUrl = new URL(request.url);
     httpsUrl.protocol = 'https:';
     return NextResponse.redirect(httpsUrl, { status: 301 });
